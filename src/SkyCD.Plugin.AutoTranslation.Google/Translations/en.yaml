@@ -1,0 +1,42 @@
+window:
+  options:
+    method: Method
+    auto_translators: Auto Translators
+    api_key: API key
+    google:
+      setup: Create a Google Cloud project, enable the Cloud Translation API and a billing account, then create an API key in the Google Cloud console. Google applies a free monthly translation allowance; usage beyond it is billed.
+      link: Open Google Cloud API credentials
+      web: Uses the unofficial Google Translate web endpoint, which needs no API key. Google does not support it publicly; it has no guaranteed availability, stability, or published quota and may change or be blocked at any time.
+    test:
+      button: Test
+      hint: The test sends a short sample translation request, which may use your provider quota or incur charges.
+      action: Testing the translation provider…
+dialog:
+  test:
+message:
+  test:
+    succeeded: The provider translated the sample successfully.
+    missing_key: Enter an API key to test this provider.
+    rejected: The provider rejected the request. Check the API key, account permissions, and region if required.
+    quota: The provider reported a usage or rate limit. Check your quota or try again later.
+    network: Could not reach the provider. Check your network connection and try again.
+    timeout: The test timed out. Check your connection or try again later.
+    failed: The provider did not return a usable translation. Check its configuration and service status, then try again.
+
+exceptions:
+  sky_cd:
+    plugin:
+      auto_translation:
+        google:
+          exceptions:
+            translation_empty_result_exception: "The translation service returned an empty result."
+            translation_google_endpoint_refused_exception: "The unofficial Google Translate service refused the request."
+            translation_google_endpoint_throttled_exception: "The unofficial Google Translate service is limiting requests. Try again later."
+            translation_google_endpoint_unreachable_exception: "Could not reach the unofficial Google Translate service. Check the network connection."
+            translation_google_unexpected_response_exception: "The unofficial Google Translate service returned an unexpected response."
+            translation_missing_api_key_exception: "Enter an API key for the selected provider in Options → Auto Translators."
+            translation_service_failure_exception: "The translation service request did not complete successfully."
+            translation_timeout_exception: "The translation service did not respond within the time limit."
+            translation_unexpected_result_count_exception: "The translation service returned an unexpected number of results."
+            translation_unsupported_target_language_exception: "The selected translation service does not support the target language."
+            translation_value_size_limit_exception: "A value exceeds the selected translation service’s request limit."

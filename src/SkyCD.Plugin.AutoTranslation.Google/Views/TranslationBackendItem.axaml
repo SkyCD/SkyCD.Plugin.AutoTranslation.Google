@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SkyCD.Plugin.AutoTranslation.Google.Views.TranslationBackendItem">
+    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SkySpaceSm}">
+        <ContentControl x:Name="Icon" Width="{DynamicResource SkyIconSize}" Height="{DynamicResource SkyIconSize}"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" />
+        <TextBlock x:Name="BackendName" VerticalAlignment="Center" />
+    </StackPanel>
+</UserControl>

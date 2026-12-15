@@ -1,0 +1,4 @@
+<Solution>
+    <Project Path="src/SkyCD.Plugin.AutoTranslation.Google/SkyCD.Plugin.AutoTranslation.Google.csproj" />
+    <Project Path="tests/SkyCD.Plugin.AutoTranslation.Google.Tests/SkyCD.Plugin.AutoTranslation.Google.Tests.csproj" />
+</Solution>

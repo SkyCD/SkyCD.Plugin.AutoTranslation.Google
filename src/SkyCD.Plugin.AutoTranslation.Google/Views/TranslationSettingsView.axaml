@@ -1,0 +1,44 @@
+<StackPanel xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:inputs="clr-namespace:SkyCD.UI.Controls.Inputs;assembly=SkyCD.UI.Components"
+            xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Localization"
+            xmlns:config="using:SkyCD.Plugin.AutoTranslation.Google.Configuration"
+            xmlns:views="using:SkyCD.Plugin.AutoTranslation.Google.Views"
+            x:Class="SkyCD.Plugin.AutoTranslation.Google.Views.TranslationSettingsView"
+            Spacing="{DynamicResource SkySpaceSm}">
+    <StackPanel.Resources>
+        <Arc x:Key="TestSpinner" Name="TranslationTestSpinner"
+             StartAngle="0" SweepAngle="270" StrokeThickness="2" StrokeLineCap="Round"
+             Stroke="{DynamicResource ThemeForegroundBrush}"
+             Width="{DynamicResource SkyIconSize}" Height="{DynamicResource SkyIconSize}"
+             RenderTransformOrigin="50%,50%" IsHitTestVisible="False">
+            <Arc.RenderTransform>
+                <RotateTransform />
+            </Arc.RenderTransform>
+        </Arc>
+    </StackPanel.Resources>
+    <StackPanel Spacing="{DynamicResource SkySpaceXxs}">
+        <TextBlock x:Name="ProviderLabel"
+                   Text="{i18n:Translate {x:Static config:TranslationSettingsText.Method}, Namespace={x:Static config:TranslationSettingsText.Namespace}}" />
+        <ComboBox x:Name="ProviderPicker" AutomationProperties.LabeledBy="{Binding #ProviderLabel}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <views:TranslationBackendItem />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </StackPanel>
+    <TextBlock x:Name="Details" TextWrapping="Wrap" />
+    <HyperlinkButton x:Name="SetupLink" IsVisible="False" HorizontalAlignment="Left">
+        <TextBlock x:Name="SetupLinkText" TextDecorations="Underline"
+                   Foreground="{DynamicResource ThemeForegroundBrush}" />
+    </HyperlinkButton>
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SkySpaceSm}">
+        <inputs:LabeledTextBox x:Name="ApiKey" PasswordChar="●"
+                               Label="{i18n:Translate {x:Static config:TranslationSettingsText.ApiKey}, Namespace={x:Static config:TranslationSettingsText.Namespace}}" />
+        <Button x:Name="TranslationTestButton" Grid.Column="1" Classes="text-action" VerticalAlignment="Center" />
+    </Grid>
+    <TextBlock Text="{i18n:Translate {x:Static config:TranslationSettingsText.TestUsage}, Namespace={x:Static config:TranslationSettingsText.Namespace}}"
+               TextWrapping="Wrap" />
+    <TextBlock x:Name="Status" TextWrapping="Wrap" IsVisible="False" AutomationProperties.LiveSetting="Polite" />
+</StackPanel>
