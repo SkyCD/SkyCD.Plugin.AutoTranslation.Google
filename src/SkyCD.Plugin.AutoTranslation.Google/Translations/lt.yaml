@@ -1,0 +1,42 @@
+window:
+  options:
+    method: Metodas
+    auto_translators: Automatiniai vertėjai
+    api_key: API raktas
+    google:
+      setup: Sukurkite „Google Cloud“ projektą, įjunkite „Cloud Translation“ API ir atsiskaitymo paskyrą, tada „Google Cloud“ konsolėje sukurkite API raktą. „Google“ taiko nemokamą mėnesio vertimo limitą, o už naudojimą virš jo imamas mokestis.
+      link: Atidaryti „Google Cloud“ API kredencialus
+      web: Naudojama neoficiali „Google Translate“ žiniatinklio sąsaja, kuriai nereikia API rakto. „Google“ viešai jos nepalaiko; nėra garantuoto prieinamumo, stabilumo ar paskelbtos kvotos, ji bet kada gali pasikeisti ar būti užblokuota.
+    test:
+      button: Išbandyti
+      hint: Bandymas siunčia trumpą vertimo užklausą, kuri gali sumažinti teikėjo kvotą arba būti apmokestinta.
+      action: Bandomas vertimo teikėjas…
+dialog:
+  test:
+message:
+  test:
+    succeeded: Teikėjas sėkmingai išvertė bandomąjį tekstą.
+    missing_key: Norėdami išbandyti šį teikėją, įveskite API raktą.
+    rejected: Teikėjas atmetė užklausą. Patikrinkite API raktą, paskyros leidimus ir regioną, jei jo reikia.
+    quota: Teikėjas pranešė apie naudojimo arba užklausų dažnio ribą. Patikrinkite kvotą arba bandykite vėliau.
+    network: Nepavyko pasiekti teikėjo. Patikrinkite tinklo ryšį ir bandykite dar kartą.
+    timeout: Baigėsi bandymo laukimo laikas. Patikrinkite ryšį arba bandykite vėliau.
+    failed: Teikėjas negrąžino tinkamo vertimo. Patikrinkite jo konfigūraciją ir paslaugos būseną, tada bandykite dar kartą.
+
+exceptions:
+  sky_cd:
+    plugin:
+      auto_translation:
+        google:
+          exceptions:
+            translation_empty_result_exception: "Vertimo tarnyba grąžino tuščią rezultatą."
+            translation_google_endpoint_refused_exception: "Neoficiali „Google Translate“ tarnyba atmetė užklausą."
+            translation_google_endpoint_throttled_exception: "Neoficiali „Google Translate“ tarnyba riboja užklausas. Bandykite dar kartą vėliau."
+            translation_google_endpoint_unreachable_exception: "Nepavyko pasiekti neoficialios „Google Translate“ tarnybos. Patikrinkite tinklo ryšį."
+            translation_google_unexpected_response_exception: "Neoficiali „Google Translate“ tarnyba grąžino netikėtą atsakymą."
+            translation_missing_api_key_exception: "Nuostatų skiltyje „Vertimai“ įveskite pasirinkto teikėjo API raktą."
+            translation_service_failure_exception: "Vertimo tarnybos užklausa nepavyko."
+            translation_timeout_exception: "Vertimo tarnyba neatsakė per nustatytą laiką."
+            translation_unexpected_result_count_exception: "Vertimo tarnyba grąžino netikėtą rezultatų skaičių."
+            translation_unsupported_target_language_exception: "Pasirinkta vertimo tarnyba nepalaiko kalbos, į kurią verčiama."
+            translation_value_size_limit_exception: "Reikšmė viršija pasirinktos vertimo tarnybos užklausos dydžio ribą."
