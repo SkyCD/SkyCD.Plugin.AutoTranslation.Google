@@ -69,5 +69,3 @@ limit, a network problem, or a timeout.
 - Build and test: `dotnet build SkyCD.Plugin.AutoTranslation.Google.slnx -c Release` and
   `dotnet test SkyCD.Plugin.AutoTranslation.Google.slnx -c Release --no-build`.
 - The tests run against stub HTTP handlers, so they never call Google services.
-
-The plugin is licensed under the BSD 2-Clause license; see [LICENSE](LICENSE).
