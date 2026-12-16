@@ -18,7 +18,7 @@ namespace SkyCD.Plugin.AutoTranslation.Google.Configuration;
 
 internal sealed class TranslationSettingsEditor(Func<string, string> getText)
 {
-    internal Func<string, string, QuestionButtons, Task>? ShowResultDialogAsync { get; init; }
+    internal Func<string, string, SkyCD.UI.Dialogs.QuestionButtons, Task>? ShowResultDialogAsync { get; init; }
 
     public Task<PluginConfigurationPage> CreatePageAsync(IReadOnlyDictionary<string, string?> currentSettings,
         CancellationToken cancellationToken)
@@ -110,11 +110,11 @@ internal sealed class TranslationSettingsEditor(Func<string, string> getText)
                     var message = getText(resultKey);
                     if (ShowResultDialogAsync is { } showResult)
                     {
-                        await showResult(title, message, QuestionButtons.Ok);
+                        await showResult(title, message, SkyCD.UI.Dialogs.QuestionButtons.Ok);
                     }
                     else
                     {
-                        await QuestionDialog.AskAsync(title, message, QuestionButtons.Ok, icon: QuestionIcon.Information);
+                        await QuestionDialog.AskAsync(title, message, SkyCD.UI.Dialogs.QuestionButtons.Ok, icon: QuestionIcon.Information);
                     }
                 }
                 catch (Exception)

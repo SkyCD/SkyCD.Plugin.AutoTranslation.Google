@@ -38,7 +38,8 @@ public sealed class AutoTranslatorPluginTests
         localizer.Register(TranslationSettingsText.Namespace, catalog.GetCatalog);
         var failure = new TranslationMissingApiKeyException(translator.Name);
         Assert.NotEqual(failure.Message,
-            localizer.DescribeExceptionInNamespace(failure, TranslationSettingsText.Namespace));
+            localizer.ForNamespace(TranslationSettingsText.Namespace)
+                .Get(ExceptionTranslationKey.FromType(failure.GetType())));
 
         Dictionary<string, string?> settings = new()
         {
