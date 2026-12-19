@@ -38,12 +38,15 @@ internal sealed class GoogleTranslator : IAutomaticTranslatorCapability, IPlugin
     public void ApplySettings(IReadOnlyDictionary<string, string?> settings) =>
         this.settings = new Dictionary<string, string?>(settings, StringComparer.OrdinalIgnoreCase);
 
-    public IReadOnlyList<string> GetConfiguredMethodIds()
+    public IReadOnlyList<string> ConfiguredMethodIds
     {
-        var current = settings;
-        return TranslationBackend.All.Where(backend => backend.ApiKeySetting is not { } key ||
-                !string.IsNullOrWhiteSpace(current.GetValueOrDefault(key)))
-            .Select(backend => backend.Id).ToArray();
+        get
+        {
+            var current = settings;
+            return TranslationBackend.All.Where(backend => backend.ApiKeySetting is not { } key ||
+                    !string.IsNullOrWhiteSpace(current.GetValueOrDefault(key)))
+                .Select(backend => backend.Id).ToArray();
+        }
     }
 
     public IReadOnlyList<PluginConfigurationDescriptor> Configurations

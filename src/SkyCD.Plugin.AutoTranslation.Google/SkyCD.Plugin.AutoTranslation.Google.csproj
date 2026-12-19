@@ -2,7 +2,7 @@
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
-        <Version>0.1.0</Version>
+        <Version>0.1.1</Version>
         <AssemblyTitle>Google Translate</AssemblyTitle>
         <Description>Provides automatic translation through Google Translate.</Description>
     </PropertyGroup>
