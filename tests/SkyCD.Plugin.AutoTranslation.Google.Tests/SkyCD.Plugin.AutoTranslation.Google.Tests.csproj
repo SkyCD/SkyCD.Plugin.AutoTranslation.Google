@@ -19,4 +19,7 @@
         <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" />
         <PackageReference Include="SkyCD.UI.Localization" Version="[0.1.0-alpha.6]" />
     </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="$(SkyCDHostRoot)/tests/SkyCD.TestSupport/SkyCD.TestSupport.csproj" />
+    </ItemGroup>
 </Project>
