@@ -46,7 +46,7 @@ public sealed class AutoTranslatorPluginTests
             ["backend"] = methodIds[^1],
             [$"{methodIds[0]}.apiKey"] = "test-key"
         };
-        Assert.DoesNotContain(methodIds[0], translator.GetConfiguredMethodIds());
+        Assert.DoesNotContain(methodIds[0], translator.ConfiguredMethodIds);
         using var draft = await options.CreatePageAsync(new PluginConfigurationRequest
         {
             ConfigurationId = page.ConfigurationId,
@@ -58,13 +58,13 @@ public sealed class AutoTranslatorPluginTests
         Assert.True(accepted.Success);
         Assert.Equal(methodIds[^1], accepted.Settings["backend"]);
         Assert.Equal("test-key", accepted.Settings[$"{methodIds[0]}.apiKey"]);
-        Assert.DoesNotContain(methodIds[0], translator.GetConfiguredMethodIds());
+        Assert.DoesNotContain(methodIds[0], translator.ConfiguredMethodIds);
 
         settingsConsumer.ApplySettings(accepted.Settings);
-        Assert.Contains(methodIds[0], translator.GetConfiguredMethodIds());
+        Assert.Contains(methodIds[0], translator.ConfiguredMethodIds);
 
         settingsConsumer.ApplySettings(new Dictionary<string, string?>());
-        Assert.DoesNotContain(methodIds[0], translator.GetConfiguredMethodIds());
+        Assert.DoesNotContain(methodIds[0], translator.ConfiguredMethodIds);
     }
 
     private sealed class TestTranslations : ITranslationService
