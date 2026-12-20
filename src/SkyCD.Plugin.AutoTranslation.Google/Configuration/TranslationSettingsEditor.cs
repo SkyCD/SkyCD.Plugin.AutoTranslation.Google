@@ -10,6 +10,8 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using SkyCD.Plugin.AutoTranslation.Google.Views;
 using SkyCD.SDK.Capabilities.Configuration;
+using SkyCD.SDK.Collections;
+using SkyCD.Plugin.AutoTranslation.Google.Models;
 using SkyCD.SDK.Capabilities.Ui;
 using SkyCD.UI.Localization;
 using SkyCD.UI.Dialogs;
@@ -20,14 +22,16 @@ internal sealed class TranslationSettingsEditor(Func<string, string> getText)
 {
     internal Func<string, string, SkyCD.UI.Dialogs.QuestionButtons, Task>? ShowResultDialogAsync { get; init; }
 
-    public Task<PluginConfigurationPage> CreatePageAsync(IReadOnlyDictionary<string, string?> currentSettings,
+    public Task<IPluginConfigurationPageInstance> CreatePageAsync(IPluginSettingsCollection<TranslationSettings, string> storage,
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var settings = new Dictionary<string, string?>(currentSettings, StringComparer.OrdinalIgnoreCase);
+        var settings = new Dictionary<string, string?>(storage.Get().ToDictionary(), StringComparer.OrdinalIgnoreCase);
         var selected = TranslationBackend.FromSettings(settings);
         Action? saveFields = null;
-        return Task.FromResult(new PluginConfigurationPage(() =>
+        settings[TranslationBackend.Setting] = selected.Id;
+        var baseline = TranslationSettings.From(settings);
+        return Task.FromResult<IPluginConfigurationPageInstance>(new Instance(storage, baseline, () =>
         {
             var panel = new TranslationSettingsView();
             var picker = panel.ProviderPicker;
@@ -222,16 +226,37 @@ internal sealed class TranslationSettingsEditor(Func<string, string> getText)
                 activeTest?.Cancel();
             };
             return panel;
-        }, token =>
+        }, () =>
         {
-            token.ThrowIfCancellationRequested();
             saveFields?.Invoke();
             settings[TranslationBackend.Setting] = selected.Id;
-            return Task.FromResult(new PluginConfigurationResult
-            {
-                Success = true,
-                Settings = new Dictionary<string, string?>(settings, StringComparer.OrdinalIgnoreCase)
-            });
+            return TranslationSettings.From(settings);
         }));
+    }
+
+    private sealed class Instance(IPluginSettingsCollection<TranslationSettings, string> storage,
+        TranslationSettings original, Func<object> createContent, Func<TranslationSettings> readSettings) : IPluginConfigurationPageInstance
+    {
+        private TranslationSettings saved = original;
+        private object? content;
+        public object Content => content ??= createContent();
+        public bool IsChanged => saved != readSettings();
+        public Task<bool> ValidateAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(true);
+        }
+
+        public Task CommitAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var current = readSettings();
+            if (saved != current)
+            {
+                storage.Save(current);
+                saved = current;
+            }
+            return Task.CompletedTask;
+        }
     }
 }
