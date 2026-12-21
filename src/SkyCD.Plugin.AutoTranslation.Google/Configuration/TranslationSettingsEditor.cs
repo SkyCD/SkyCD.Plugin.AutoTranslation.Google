@@ -9,10 +9,10 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SkyCD.Plugin.AutoTranslation.Google.Views;
-using SkyCD.SDK.Capabilities.Configuration;
-using SkyCD.SDK.Collections;
+using SkyCD.SDK.UI.Configuration;
+using SkyCD.SDK.Database.PluginData;
 using SkyCD.Plugin.AutoTranslation.Google.Models;
-using SkyCD.SDK.Capabilities.Ui;
+using SkyCD.SDK.UI.Dialogs;
 using SkyCD.UI.Localization;
 using SkyCD.UI.Dialogs;
 
