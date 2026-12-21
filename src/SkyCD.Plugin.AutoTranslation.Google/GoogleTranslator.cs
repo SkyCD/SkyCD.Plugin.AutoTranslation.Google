@@ -1,4 +1,6 @@
-using SkyCD.SDK.Services;
+using SkyCD.SDK.Database.PluginData;
+using SkyCD.SDK.Localization;
+using SkyCD.SDK.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,9 +10,8 @@ using System.Threading.Tasks;
 using SkyCD.Plugin.AutoTranslation.Google.Configuration;
 using SkyCD.Plugin.AutoTranslation.Google.Translation;
 using SkyCD.Resource.Icons.Lobe;
-using SkyCD.SDK.Capabilities.AutoTranslation;
-using SkyCD.SDK.Capabilities.Configuration;
-using SkyCD.SDK.Collections;
+using SkyCD.SDK.Localization.AutomaticTranslation;
+using SkyCD.SDK.UI.Configuration;
 using SkyCD.Plugin.AutoTranslation.Google.Models;
 
 namespace SkyCD.Plugin.AutoTranslation.Google;
