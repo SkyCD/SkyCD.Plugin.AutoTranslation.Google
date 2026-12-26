@@ -198,13 +198,13 @@ internal sealed class TranslationClient(HttpClient? httpClient = null)
                     throw new TranslationGoogleEndpointRefusedException(response.StatusCode);
                 }
 
-                return await ParseWebResponseAsync(response, cancellationToken).ConfigureAwait(false);
+                return await ParseWebResponseAsync(response, value, language, cancellationToken).ConfigureAwait(false);
             }
         }
     }
 
-    private static async Task<string> ParseWebResponseAsync(HttpResponseMessage response,
-        CancellationToken cancellationToken)
+    private static async Task<string> ParseWebResponseAsync(HttpResponseMessage response, string sourceText,
+        string targetLanguage, CancellationToken cancellationToken)
     {
         JsonDocument? result;
         try
@@ -236,14 +236,50 @@ internal sealed class TranslationClient(HttpClient? httpClient = null)
                 }
             }
 
-            if (string.IsNullOrWhiteSpace(translated.ToString()))
+            var text = translated.ToString();
+            if (string.IsNullOrWhiteSpace(text))
             {
                 throw new TranslationEmptyResultException();
             }
 
-            return translated.ToString();
+            if (text == sourceText && IsWebLanguagePassthrough(root, targetLanguage))
+            {
+                throw new TranslationUnsupportedTargetLanguageException();
+            }
+
+            return text;
         }
     }
+
+    private static bool IsWebLanguagePassthrough(JsonElement root, string targetLanguage)
+    {
+        if (root.GetArrayLength() < 3 || root[2].ValueKind != JsonValueKind.String ||
+            GetWebLanguage(root[2].GetString()!) == GetWebLanguage(targetLanguage))
+        {
+            return false;
+        }
+
+        // The keyless endpoint marks echoed segments with 5 when it bypasses translation.
+        // Translated segments can also preserve names and numbers, so the text alone is insufficient.
+        foreach (var segment in root[0].EnumerateArray())
+        {
+            if (segment.ValueKind != JsonValueKind.Array || segment.GetArrayLength() < 5 ||
+                segment[4].ValueKind != JsonValueKind.Number || !segment[4].TryGetInt32(out var kind) || kind != 5)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static string GetWebLanguage(string code) => code.Split('-')[0].ToLowerInvariant() switch
+    {
+        "iw" => "he",
+        "in" => "id",
+        "ji" => "yi",
+        var language => language
+    };
 
     private sealed record GooglePayload(string[] Q, string Target,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Source, string Format = "text");
