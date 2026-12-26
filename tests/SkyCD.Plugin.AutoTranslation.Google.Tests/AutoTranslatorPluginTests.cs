@@ -37,6 +37,11 @@ public sealed class AutoTranslatorPluginTests
         Assert.Equal(translator.Name, page.Title);
         Assert.Equal(methodIds, translator.Methods.Select(method => method.Id));
         Assert.NotEmpty(translator.Icon);
+        var cloud = Assert.Single(translator.Methods, method => method.Id == "google");
+        Assert.NotEmpty(cloud.Icon);
+        Assert.False(translator.Icon.SequenceEqual(cloud.Icon));
+        var web = Assert.Single(translator.Methods, method => method.Id == TranslationBackend.GoogleWebId);
+        Assert.Empty(web.Icon);
         var catalog = Assert.IsType<EmbeddedTranslationCatalog>(translations.Catalog);
         Assert.NotNull(catalog.GetCatalog("en"));
         var localizer = new LocalizationService();

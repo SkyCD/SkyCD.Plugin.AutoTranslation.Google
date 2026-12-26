@@ -42,7 +42,10 @@ internal sealed class GoogleTranslator : IAutomaticTranslatorCapability, IPlugin
                 editor, storedSettings, userInterface)
         };
         Icon = LoadIcon("google");
-        Methods = TranslationBackend.All.Select(backend => new AutomaticTranslationMethod(backend.Id, backend.Name)).ToArray();
+        Methods = TranslationBackend.All.Select(backend => new AutomaticTranslationMethod(backend.Id, backend.Name)
+        {
+            Icon = backend.Brand is { } brand && brand != "google" ? LoadIcon(brand) : []
+        }).ToArray();
     }
 
     public string Name => "Google Translate";
