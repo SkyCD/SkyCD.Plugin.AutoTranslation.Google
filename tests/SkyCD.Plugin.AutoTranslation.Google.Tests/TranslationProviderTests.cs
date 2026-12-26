@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using SkyCD.Plugin.AutoTranslation.Google;
 using SkyCD.Plugin.AutoTranslation.Google.Configuration;
 using SkyCD.Plugin.AutoTranslation.Google.Translation;
+using SkyCD.Plugin.AutoTranslation.Google.Exceptions;
 using Xunit;
 
 namespace SkyCD.Plugin.AutoTranslation.Google.Tests;
@@ -79,6 +80,32 @@ public sealed class TranslationProviderTests
 
         Assert.Equal(["Story (lt)", "Cover (lt)"], translated);
         Assert.Equal(2, handler.RequestCount);
+    }
+
+    [Theory]
+    [InlineData("zz-invalid", "en", 5, true)]
+    [InlineData("en", "en", 5, false)]
+    [InlineData("en-US", "en", 5, false)]
+    [InlineData("lt", "en", 3, false)]
+    [InlineData("he", "iw", 5, false)]
+    public async Task KeylessWebProviderDistinguishesLanguagePassthroughFromValidUnchangedText(
+        string targetLanguage, string detectedLanguage, int segmentKind, bool unsupported)
+    {
+        using var handler = new WebEndpointHandler(_ =>
+            Task.FromResult(WebResponse($$"""[[["OpenAI","OpenAI",null,null,{{segmentKind}}]],null,"{{detectedLanguage}}"]""")));
+        using var client = new HttpClient(handler);
+        var provider = new TranslationTestClient(client);
+        provider.ApplySettings(new Dictionary<string, string?> { ["backend"] = "google-web" });
+
+        var result = provider.TranslateAsync(["OpenAI"], targetLanguage, CancellationToken.None);
+        if (unsupported)
+        {
+            await Assert.ThrowsAsync<TranslationUnsupportedTargetLanguageException>(() => result);
+        }
+        else
+        {
+            Assert.Equal("OpenAI", Assert.Single(await result));
+        }
     }
 
     [Fact]
