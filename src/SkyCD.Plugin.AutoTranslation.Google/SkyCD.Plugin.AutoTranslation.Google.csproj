@@ -23,9 +23,9 @@
         <PackageReference Include="IconPacks.Avalonia" Version="2.0.0" />
         <PackageReference Include="IconPacks.Avalonia.Lucide" Version="2.0.0" />
         <PackageReference Include="SkyCD.Resource.Icons.Lobe" Version="6.21.0" />
+        <PackageReference Include="SkyCD.UI.Imaging" Version="0.5.0" />
         <PackageReference Include="SkyCD.UI.Components" Version="[0.2.1]" PrivateAssets="all" />
         <PackageReference Include="SkyCD.UI.Localization" Version="[0.2.1]" PrivateAssets="all" />
-        <ProjectReference Include="$(SkyCDHostRoot)/src/SkyCD.UI/SkyCD.UI.csproj" PrivateAssets="all" Private="false" />
     </ItemGroup>
     <ItemGroup>
         <None Include="../../README.md;../../LICENSE" Pack="true" PackagePath="/" />

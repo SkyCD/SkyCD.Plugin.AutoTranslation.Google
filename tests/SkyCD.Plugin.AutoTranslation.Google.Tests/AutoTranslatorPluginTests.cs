@@ -9,6 +9,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Media;
+using Avalonia.Styling;
+using SkyCD.Plugin.AutoTranslation.Google.Views;
 using SkyCD.SDK.Localization.AutomaticTranslation;
 using SkyCD.SDK.UI.Configuration;
 using SkyCD.TestSupport;
@@ -61,6 +64,30 @@ public sealed class AutoTranslatorPluginTests
         Assert.Contains(methodIds[0], translator.ConfiguredMethodIds);
         stored.Save(new TranslationSettings());
         Assert.DoesNotContain(methodIds[0], translator.ConfiguredMethodIds);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("google")]
+    [InlineData("googlecloud")]
+    public void BackendItemDisplaysPluginArtwork(string brand)
+    {
+        var backend = TranslationBackend.All.First(backend => backend.Brand == brand);
+        var item = new TranslationBackendItem { DataContext = backend };
+        var scope = new ThemeVariantScope { RequestedThemeVariant = ThemeVariant.Light, Child = item };
+        var window = new Window { Content = scope };
+        window.Show();
+        try
+        {
+            var icon = Assert.IsType<ProviderBrandIcon>(item.FindControl<ContentControl>("Icon")?.Content);
+            var light = Assert.IsAssignableFrom<DrawingImage>(icon.Source);
+
+            scope.RequestedThemeVariant = ThemeVariant.Dark;
+            Assert.Same(light, icon.Source);
+        }
+        finally
+        {
+            window.Close();
+        }
     }
 
     private sealed class TestTranslations : ITranslationService
