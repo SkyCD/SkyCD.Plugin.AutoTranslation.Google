@@ -1015,7 +1015,8 @@
           "Avalonia": "[12.1.6, )",
           "IconPacks.Avalonia": "[2.0.0, )",
           "IconPacks.Avalonia.Lucide": "[2.0.0, )",
-          "SkyCD.Resource.Icons.Lobe": "[6.21.0, )"
+          "SkyCD.Resource.Icons.Lobe": "[6.21.0, )",
+          "SkyCD.UI.Imaging": "[0.5.0, )"
         }
       },
       "skycd.testsupport": {
